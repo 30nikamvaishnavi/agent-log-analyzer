@@ -159,6 +159,35 @@ func TestParseFilesMissingFile(t *testing.T) {
 	}
 }
 
+func TestParseReaderLargeStream(t *testing.T) {
+	const totalLines = 10000
+	var sb strings.Builder
+	for i := 0; i < totalLines; i++ {
+		runIdx := i / 2
+		stepNum := (i % 2) + 1
+		if stepNum == 1 {
+			sb.WriteString(fmt.Sprintf(`{"run_id":"stream-%05d","step":1,"tool":"lookup","input":{"id":%d},"output":{"val":%d},"latency_ms":12,"status":"ok"}`+"\n", runIdx, i, i*2))
+		} else {
+			sb.WriteString(fmt.Sprintf(`{"run_id":"stream-%05d","step":2,"tool":"final_answer","output":"val %d","latency_ms":4,"status":"final"}`+"\n", runIdx, (i-1)*2))
+		}
+	}
+
+	opts := Options{
+		InitialBufferSize: 4 * 1024,
+		MaxTokenSize:      128 * 1024,
+	}
+	res, err := ParseReader(strings.NewReader(sb.String()), "large_stream.jsonl", opts)
+	if err != nil {
+		t.Fatalf("ParseReader large stream failed: %v", err)
+	}
+	if res.TotalSteps != totalLines {
+		t.Fatalf("got %d steps, want %d", res.TotalSteps, totalLines)
+	}
+	if len(res.Runs) != totalLines/2 {
+		t.Fatalf("got %d runs, want %d", len(res.Runs), totalLines/2)
+	}
+}
+
 func BenchmarkParseReader(b *testing.B) {
 	var sb strings.Builder
 	for i := 0; i < 1000; i++ {

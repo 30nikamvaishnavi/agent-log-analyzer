@@ -17,8 +17,12 @@ function resolveAnalyzerCommand(): { cmd: string; prefixArgs: string[] } {
   if (fs.existsSync(BIN_PATH)) {
     return { cmd: BIN_PATH, prefixArgs: [] };
   }
-  const goBin = fs.existsSync('/tmp/go/bin/go') ? '/tmp/go/bin/go' : 'go';
+  const goBin = process.env.GO_BIN || 'go';
   return { cmd: goBin, prefixArgs: ['run', './cmd/agent-log-analyzer'] };
+}
+
+function sanitizeReportPaths<T extends { input_files?: string[] }>(rep: T, displayNames: string[]): T {
+  return { ...rep, input_files: displayNames };
 }
 
 async function runAnalyzer(args: string[]): Promise<string> {
@@ -48,14 +52,14 @@ async function startServer() {
   app.get('/api/sample-data', async (_req, res) => {
     try {
       if (!fs.existsSync(SAMPLE_JSONL)) {
-        await runAnalyzer(['gen', '--runs', '100', '--seed', '42', '--output', SAMPLE_JSONL, '--ground-truth', SAMPLE_GT]);
+        await runAnalyzer(['gen', '--runs', '100', '--seed', '42', '--output', 'testdata/sample.jsonl', '--ground-truth', 'testdata/ground_truth.json']);
       }
       const [reportRaw, evalRaw] = await Promise.all([
-        runAnalyzer(['analyze', '--input', SAMPLE_JSONL, '--format', 'json']),
-        runAnalyzer(['evaluate', '--input', SAMPLE_JSONL, '--ground-truth', SAMPLE_GT, '--format', 'json']),
+        runAnalyzer(['analyze', '--input', 'testdata/sample.jsonl', '--format', 'json']),
+        runAnalyzer(['evaluate', '--input', 'testdata/sample.jsonl', '--ground-truth', 'testdata/ground_truth.json', '--format', 'json']),
       ]);
       res.json({
-        report: JSON.parse(reportRaw),
+        report: sanitizeReportPaths(JSON.parse(reportRaw), ['testdata/sample.jsonl']),
         evaluation: JSON.parse(evalRaw),
       });
     } catch (err) {
@@ -108,7 +112,7 @@ async function startServer() {
       ]);
 
       res.json({
-        report: JSON.parse(jsonOut),
+        report: sanitizeReportPaths(JSON.parse(jsonOut), ['uploaded.jsonl']),
         markdown: mdOut || undefined,
       });
     } catch (err) {
@@ -151,7 +155,7 @@ async function startServer() {
       const previewLines = fs.readFileSync(jsonlFile, 'utf8').split('\n').slice(0, 12).join('\n');
 
       res.json({
-        report: JSON.parse(reportRaw),
+        report: sanitizeReportPaths(JSON.parse(reportRaw), [`synthetic-seed-${seed}.jsonl`]),
         evaluation: JSON.parse(evalRaw),
         samplePreview: previewLines,
       });

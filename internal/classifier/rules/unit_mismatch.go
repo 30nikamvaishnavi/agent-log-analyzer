@@ -119,19 +119,43 @@ func normalizeUnit(raw string) string {
 	return unitAliases[key]
 }
 
-func detectExpectedInputUnit(raw json.RawMessage) string {
-	if len(raw) == 0 {
+func findJSONUnit(v any, keys []string, depth int) string {
+	if depth > 6 || v == nil {
 		return ""
 	}
-	var obj map[string]any
-	if err := json.Unmarshal(raw, &obj); err == nil {
-		// Prioritize explicit target/output unit keys so unit conversion calls are not flagged.
-		for _, k := range []string{"to_unit", "target_unit", "output_unit", "desired_unit", "unit", "units"} {
-			if val, ok := obj[k].(string); ok {
+	switch x := v.(type) {
+	case map[string]any:
+		for _, k := range keys {
+			if val, ok := x[k].(string); ok {
 				if u := normalizeUnit(val); u != "" {
 					return u
 				}
 			}
+		}
+		for _, child := range x {
+			if u := findJSONUnit(child, keys, depth+1); u != "" {
+				return u
+			}
+		}
+	case []any:
+		for _, item := range x {
+			if u := findJSONUnit(item, keys, depth+1); u != "" {
+				return u
+			}
+		}
+	}
+	return ""
+}
+
+func detectExpectedInputUnit(raw json.RawMessage) string {
+	if len(raw) == 0 {
+		return ""
+	}
+	var val any
+	if err := json.Unmarshal(raw, &val); err == nil {
+		// Prioritize explicit target/output unit keys so unit conversion calls are not flagged.
+		if u := findJSONUnit(val, []string{"to_unit", "target_unit", "output_unit", "desired_unit", "unit", "units"}, 0); u != "" {
+			return u
 		}
 	}
 	text := model.ExtractText(raw)
@@ -152,14 +176,10 @@ func detectOutputUnit(raw json.RawMessage) string {
 	if len(raw) == 0 {
 		return ""
 	}
-	var obj map[string]any
-	if err := json.Unmarshal(raw, &obj); err == nil {
-		for _, k := range []string{"unit", "units", "output_unit", "result_unit"} {
-			if val, ok := obj[k].(string); ok {
-				if u := normalizeUnit(val); u != "" {
-					return u
-				}
-			}
+	var val any
+	if err := json.Unmarshal(raw, &val); err == nil {
+		if u := findJSONUnit(val, []string{"unit", "units", "output_unit", "result_unit"}, 0); u != "" {
+			return u
 		}
 	}
 	text := model.ExtractText(raw)

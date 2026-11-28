@@ -319,6 +319,19 @@ func runServe(args []string, stdout, stderr io.Writer) error {
 		return err
 	}
 
+	handler := newServeHandler(webDir, inputPath, groundTruthPath, timeoutMS)
+
+	addr := fmt.Sprintf(":%d", port)
+	fmt.Fprintf(stdout, "Serving agent-log-analyzer web dashboard on http://localhost%s\n", addr)
+	srv := &http.Server{
+		Addr:              addr,
+		Handler:           handler,
+		ReadHeaderTimeout: 10 * time.Second,
+	}
+	return srv.ListenAndServe()
+}
+
+func newServeHandler(webDir, inputPath, groundTruthPath string, timeoutMS int64) http.Handler {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/api/sample-data", func(w http.ResponseWriter, r *http.Request) {
@@ -332,7 +345,7 @@ func runServe(args []string, stdout, stderr io.Writer) error {
 			return
 		}
 		engine := classifier.NewEngine(classifier.RuleContext{TimeoutThresholdMS: timeoutMS, RepeatThreshold: 3}, rules.DefaultRules()...)
-		rep := report.Build([]string{inputPath}, parseRes, engine)
+		rep := report.Build([]string{filepath.Base(inputPath)}, parseRes, engine)
 
 		var eval *generator.EvaluationReport
 		if gt, gtErr := generator.LoadGroundTruth(groundTruthPath); gtErr == nil {
@@ -375,15 +388,7 @@ func runServe(args []string, stdout, stderr io.Writer) error {
 	})
 
 	mux.Handle("/", http.FileServer(http.Dir(webDir)))
-
-	addr := fmt.Sprintf(":%d", port)
-	fmt.Fprintf(stdout, "Serving agent-log-analyzer web dashboard on http://localhost%s\n", addr)
-	srv := &http.Server{
-		Addr:              addr,
-		Handler:           mux,
-		ReadHeaderTimeout: 10 * time.Second,
-	}
-	return srv.ListenAndServe()
+	return mux
 }
 
 func printGlobalHelp(w io.Writer) {

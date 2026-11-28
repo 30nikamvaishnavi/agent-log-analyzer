@@ -99,6 +99,9 @@ If a step triggers `tool_timeout` or `invalid_arguments`, a generic `tool_error`
 Requires **Go 1.22+**.
 
 ```bash
+git clone https://github.com/30nikamvaishnavi/agent-log-analyzer.git
+cd agent-log-analyzer
+
 # Build the CLI binary
 make build
 # or:
@@ -225,13 +228,13 @@ go test -bench=. -benchmem ./...
 ### Actual Observed Coverage (`go test -cover ./...`)
 
 ```text
-ok  	agent-log-analyzer/cmd/agent-log-analyzer	0.020s	coverage: 50.2% of statements
-ok  	agent-log-analyzer/internal/classifier	0.009s	coverage: 76.0% of statements
-ok  	agent-log-analyzer/internal/classifier/rules	0.009s	coverage: 79.9% of statements
-ok  	agent-log-analyzer/internal/generator	0.088s	coverage: 74.6% of statements
-ok  	agent-log-analyzer/internal/model	0.005s	coverage: 77.6% of statements
-ok  	agent-log-analyzer/internal/parser	0.008s	coverage: 87.6% of statements
-ok  	agent-log-analyzer/internal/report	0.007s	coverage: 86.5% of statements
+ok  	agent-log-analyzer/cmd/agent-log-analyzer	0.067s	coverage: 66.2% of statements
+ok  	agent-log-analyzer/internal/classifier	0.006s	coverage: 76.0% of statements
+ok  	agent-log-analyzer/internal/classifier/rules	0.040s	coverage: 79.5% of statements
+ok  	agent-log-analyzer/internal/generator	0.018s	coverage: 74.6% of statements
+ok  	agent-log-analyzer/internal/model	(cached)	coverage: 77.6% of statements
+ok  	agent-log-analyzer/internal/parser	0.095s	coverage: 87.6% of statements
+ok  	agent-log-analyzer/internal/report	0.008s	coverage: 86.5% of statements
 ```
 
 ### Actual Observed Benchmark (`go test -bench=. -benchmem ./...`)
@@ -239,7 +242,7 @@ ok  	agent-log-analyzer/internal/report	0.007s	coverage: 86.5% of statements
 Measured on `linux/amd64` (`Intel(R) Xeon(R) 6985P-C`), 1,000 JSONL lines per iteration:
 
 ```text
-BenchmarkParseReader-2   	     550	   2041286 ns/op	 1309093 B/op	    6047 allocs/op
+BenchmarkParseReader-2   	     255	   4670323 ns/op	 1309045 B/op	    6047 allocs/op
 ```
 
 ---

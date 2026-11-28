@@ -142,6 +142,13 @@ func extractNumbers(text string) []parsedNumber {
 	var nums []parsedNumber
 	for _, idx := range matches {
 		start, end := idx[2], idx[3]
+		// Skip numbers attached to alphanumeric identifiers via '-' (e.g., "SKU-104", "run-0001").
+		if start > 0 && cleaned[start-1] == '-' && start >= 2 && isIdentChar(cleaned[start-2]) {
+			continue
+		}
+		if cleaned[start] == '-' && start > 0 && isIdentChar(cleaned[start-1]) {
+			continue
+		}
 		// Ensure trailing character is not an identifier char like letters/underscore (e.g. "2abc").
 		if end < len(cleaned) {
 			next := cleaned[end]

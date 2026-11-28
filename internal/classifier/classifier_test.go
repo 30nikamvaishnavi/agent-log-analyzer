@@ -120,3 +120,41 @@ func TestEngineIntegratedBehavior(t *testing.T) {
 		})
 	}
 }
+
+func TestPricingAPIHTTP503Classification(t *testing.T) {
+	engine := classifier.NewEngine(classifier.DefaultRuleContext(), rules.DefaultRules()...)
+	run := model.Run{
+		RunID: "synth-run-0002",
+		Steps: []model.LogEntry{
+			{
+				RunID:     "synth-run-0002",
+				Step:      1,
+				Tool:      "pricing_api",
+				Input:     raw(`{"currency":"USD","sku":"SKU-209"}`),
+				Error:     "upstream HTTP 503 service unavailable",
+				LatencyMS: 230,
+				Status:    "error",
+			},
+			{
+				RunID:     "synth-run-0002",
+				Step:      2,
+				Tool:      "final_answer",
+				Output:    raw(`"[SYNTHETIC] Pricing service returned an upstream error; please retry shortly."`),
+				LatencyMS: 12,
+				Status:    "final",
+			},
+		},
+	}
+
+	got := engine.ClassifyRun(run)
+	if len(got) != 1 {
+		t.Fatalf("got %d failures, want 1 (%+v)", len(got), got)
+	}
+	f := got[0]
+	if f.Type != classifier.FailureToolError {
+		t.Errorf("Type = %q, want %q", f.Type, classifier.FailureToolError)
+	}
+	if f.RunID != "synth-run-0002" || f.Step != 1 || f.Tool != "pricing_api" {
+		t.Errorf("unexpected metadata: run_id=%q step=%d tool=%q", f.RunID, f.Step, f.Tool)
+	}
+}

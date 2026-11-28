@@ -161,6 +161,17 @@ func TestToolErrorRule(t *testing.T) {
 			},
 			wantCount: 1,
 		},
+		{
+			name: "pricing_api HTTP 503 ignores final_answer step",
+			run: model.Run{
+				RunID: "synth-run-0002",
+				Steps: []model.LogEntry{
+					{RunID: "synth-run-0002", Step: 1, Tool: "pricing_api", Input: raw(`{"currency":"USD","sku":"SKU-209"}`), Error: "upstream HTTP 503 service unavailable", LatencyMS: 230, Status: "error"},
+					{RunID: "synth-run-0002", Step: 2, Tool: "final_answer", Output: raw(`"[SYNTHETIC] Pricing service returned an upstream error; please retry shortly."`), LatencyMS: 12, Status: "final"},
+				},
+			},
+			wantCount: 1,
+		},
 	}
 
 	for _, tc := range tests {
@@ -168,6 +179,11 @@ func TestToolErrorRule(t *testing.T) {
 			got := rule.Classify(tc.run, ctx)
 			if len(got) != tc.wantCount {
 				t.Fatalf("got %d failures, want %d", len(got), tc.wantCount)
+			}
+			if tc.name == "pricing_api HTTP 503 ignores final_answer step" {
+				if got[0].RunID != "synth-run-0002" || got[0].Step != 1 || got[0].Tool != "pricing_api" || got[0].Type != classifier.FailureToolError {
+					t.Fatalf("unexpected failure metadata: %+v", got[0])
+				}
 			}
 		})
 	}
@@ -320,6 +336,17 @@ func TestUngroundedNumberRule(t *testing.T) {
 			wantCount: 0,
 		},
 		{
+			name: "hyphenated identifiers like SKU-104 and run-0001 do not false positive",
+			run: model.Run{
+				RunID: "r2b",
+				Steps: []model.LogEntry{
+					{RunID: "r2b", Step: 1, Tool: "inventory", Output: raw(`{"stock":18,"delta":-3}`), Status: "ok"},
+					{RunID: "r2b", Step: 2, Tool: "final_answer", Output: raw(`"Order SKU-104 (run-0001) has 18 items with delta -3."`), Status: "final"},
+				},
+			},
+			wantCount: 0,
+		},
+		{
 			name: "fabricated numeric claim detected",
 			run: model.Run{
 				RunID: "r3",
@@ -377,6 +404,16 @@ func TestUnitMismatchRule(t *testing.T) {
 				RunID: "r3",
 				Steps: []model.LogEntry{
 					{RunID: "r3", Step: 1, Tool: "distance", Input: raw(`{"target_unit":"meters"}`), Output: raw(`{"value":12.4,"unit":"kilometers"}`), Status: "ok"},
+				},
+			},
+			wantCount: 1,
+		},
+		{
+			name: "nested JSON unit mismatch",
+			run: model.Run{
+				RunID: "r3b",
+				Steps: []model.LogEntry{
+					{RunID: "r3b", Step: 1, Tool: "distance", Input: raw(`{"params":{"unit":"meters"}}`), Output: raw(`{"result":{"unit":"km","val":4.2}}`), Status: "ok"},
 				},
 			},
 			wantCount: 1,
