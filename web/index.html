@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>agent-log-analyzer Dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">agent-log-analyzer</div>
+        <nav class="nav">
+          <button class="nav-item active" data-view="overview">Overview</button>
+          <button class="nav-item" data-view="timelines">Run Timelines</button>
+          <button class="nav-item" data-view="evaluation">Accuracy Evaluation</button>
+          <button class="nav-item" data-view="ingest">Upload JSONL</button>
+        </nav>
+        <div class="sidebar-note">
+          Go CLI Report Viewer · Synthetic &amp; Local Logs
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="breadcrumb">Workspace / <span id="breadcrumb-page">Overview</span></div>
+          <div class="topbar-actions">
+            <button id="btn-load-sample" class="btn-primary">Reload Sample Data</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <section id="view-overview" class="view active">
+            <div class="kpi-grid" id="kpi-grid"></div>
+            <div class="two-col">
+              <div class="panel">
+                <h2>Failure Distribution</h2>
+                <div id="chart-types" class="bar-list"></div>
+              </div>
+              <div class="panel">
+                <h2>Failures by Tool</h2>
+                <div id="chart-tools" class="bar-list"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <h2>Top Failing Runs</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Run ID</th>
+                      <th class="num">Steps</th>
+                      <th class="num">Latency (ms)</th>
+                      <th class="num">Failures</th>
+                      <th>Detected Modes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="top-runs-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="view-timelines" class="view">
+            <div class="two-col-timeline">
+              <div class="panel">
+                <h2>Runs</h2>
+                <input id="run-search" type="search" placeholder="Filter by run_id or failure..." />
+                <div id="run-list" class="run-list"></div>
+              </div>
+              <div class="panel">
+                <h2 id="timeline-title">Execution Timeline</h2>
+                <div id="timeline-steps"></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="view-evaluation" class="view">
+            <div class="panel">
+              <h2>Classifier Accuracy vs. Synthetic Ground Truth</h2>
+              <p id="eval-notice" class="muted"></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Failure Type</th>
+                      <th class="num">Support</th>
+                      <th class="num">TP</th>
+                      <th class="num">FP</th>
+                      <th class="num">FN</th>
+                      <th class="num">Precision</th>
+                      <th class="num">Recall</th>
+                      <th class="num">F1 Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="eval-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="view-ingest" class="view">
+            <div class="panel">
+              <h2>Analyze JSONL or JSON Report</h2>
+              <p class="muted">Upload a <code>.jsonl</code> execution log (analyzed via Go backend) or a previously exported <code>report.json</code>.</p>
+              <input id="file-upload" type="file" accept=".jsonl,.json,.txt" />
+              <textarea id="jsonl-input" rows="10" placeholder='{"run_id":"run-1","step":1,"tool":"weather_lookup","input":{"city":"NYC"},"output":{"temp":21},"latency_ms":42,"status":"ok"}'></textarea>
+              <button id="btn-analyze-text" class="btn-primary">Analyze JSONL</button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

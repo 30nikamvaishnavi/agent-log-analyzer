@@ -1,0 +1,681 @@
+{
+  "synthetic": true,
+  "notice": "SYNTHETIC DATA ONLY: Generated deterministically for testing and evaluation; does not reflect real-world production classifier performance.",
+  "seed": 42,
+  "total_runs": 100,
+  "total_steps": 277,
+  "failures": [
+    {
+      "run_id": "synth-run-0001",
+      "step": 1,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic database timeout"
+    },
+    {
+      "run_id": "synth-run-0002",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0003",
+      "step": 1,
+      "tool": "inventory_check",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic structured invalid_arguments failure"
+    },
+    {
+      "run_id": "synth-run-0004",
+      "step": 3,
+      "tool": "database_query",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop (4 identical calls)"
+    },
+    {
+      "run_id": "synth-run-0005",
+      "step": 2,
+      "tool": "distance_calc",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop (run halted without final_answer)"
+    },
+    {
+      "run_id": "synth-run-0006",
+      "step": 2,
+      "tool": "final_answer",
+      "type": "ungrounded_number",
+      "description": "Injected synthetic ungrounded_number claim (861)"
+    },
+    {
+      "run_id": "synth-run-0007",
+      "step": 1,
+      "tool": "distance_calc",
+      "type": "unit_mismatch",
+      "description": "Injected synthetic unit_mismatch between tool input and output"
+    },
+    {
+      "run_id": "synth-run-0008",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0008",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0009",
+      "step": 2,
+      "tool": "distance_calc",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop (run halted without final_answer)"
+    },
+    {
+      "run_id": "synth-run-0010",
+      "step": 2,
+      "tool": "distance_calc",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop (run halted without final_answer)"
+    },
+    {
+      "run_id": "synth-run-0012",
+      "step": 1,
+      "tool": "inventory_check",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic structured invalid_arguments failure"
+    },
+    {
+      "run_id": "synth-run-0013",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0015",
+      "step": 1,
+      "tool": "distance_calc",
+      "type": "unit_mismatch",
+      "description": "Injected synthetic unit_mismatch between tool input and output"
+    },
+    {
+      "run_id": "synth-run-0016",
+      "step": 1,
+      "tool": "inventory_check",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic structured invalid_arguments failure"
+    },
+    {
+      "run_id": "synth-run-0017",
+      "step": 3,
+      "tool": "database_query",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop (3 identical calls)"
+    },
+    {
+      "run_id": "synth-run-0020",
+      "step": 3,
+      "tool": "database_query",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop (4 identical calls)"
+    },
+    {
+      "run_id": "synth-run-0021",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0021",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0022",
+      "step": 2,
+      "tool": "distance_calc",
+      "type": "unit_mismatch",
+      "description": "Injected synthetic unit_mismatch in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0022",
+      "step": 3,
+      "tool": "final_answer",
+      "type": "ungrounded_number",
+      "description": "Injected synthetic ungrounded_number in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0023",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0024",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0025",
+      "step": 2,
+      "tool": "distance_calc",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop (run halted without final_answer)"
+    },
+    {
+      "run_id": "synth-run-0027",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0028",
+      "step": 1,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic database timeout"
+    },
+    {
+      "run_id": "synth-run-0030",
+      "step": 2,
+      "tool": "final_answer",
+      "type": "ungrounded_number",
+      "description": "Injected synthetic ungrounded_number claim (976)"
+    },
+    {
+      "run_id": "synth-run-0031",
+      "step": 3,
+      "tool": "database_query",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop (3 identical calls)"
+    },
+    {
+      "run_id": "synth-run-0033",
+      "step": 1,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic database timeout"
+    },
+    {
+      "run_id": "synth-run-0036",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0037",
+      "step": 2,
+      "tool": "final_answer",
+      "type": "ungrounded_number",
+      "description": "Injected synthetic ungrounded_number claim (925)"
+    },
+    {
+      "run_id": "synth-run-0038",
+      "step": 2,
+      "tool": "pricing_api",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic invalid_arguments in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0038",
+      "step": 3,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic tool_timeout in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0038",
+      "step": 3,
+      "tool": "database_query",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0039",
+      "step": 2,
+      "tool": "pricing_api",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic invalid_arguments in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0039",
+      "step": 3,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic tool_timeout in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0039",
+      "step": 3,
+      "tool": "database_query",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0042",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0043",
+      "step": 1,
+      "tool": "inventory_check",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic structured invalid_arguments failure"
+    },
+    {
+      "run_id": "synth-run-0044",
+      "step": 2,
+      "tool": "distance_calc",
+      "type": "unit_mismatch",
+      "description": "Injected synthetic unit_mismatch in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0044",
+      "step": 3,
+      "tool": "final_answer",
+      "type": "ungrounded_number",
+      "description": "Injected synthetic ungrounded_number in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0045",
+      "step": 2,
+      "tool": "pricing_api",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic invalid_arguments in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0045",
+      "step": 3,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic tool_timeout in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0045",
+      "step": 3,
+      "tool": "database_query",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0046",
+      "step": 2,
+      "tool": "final_answer",
+      "type": "ungrounded_number",
+      "description": "Injected synthetic ungrounded_number claim (942)"
+    },
+    {
+      "run_id": "synth-run-0049",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0049",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0050",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0051",
+      "step": 2,
+      "tool": "pricing_api",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic invalid_arguments in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0051",
+      "step": 3,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic tool_timeout in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0051",
+      "step": 3,
+      "tool": "database_query",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0052",
+      "step": 2,
+      "tool": "final_answer",
+      "type": "ungrounded_number",
+      "description": "Injected synthetic ungrounded_number claim (863)"
+    },
+    {
+      "run_id": "synth-run-0053",
+      "step": 1,
+      "tool": "inventory_check",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic structured invalid_arguments failure"
+    },
+    {
+      "run_id": "synth-run-0054",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0054",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0056",
+      "step": 2,
+      "tool": "distance_calc",
+      "type": "unit_mismatch",
+      "description": "Injected synthetic unit_mismatch in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0056",
+      "step": 3,
+      "tool": "final_answer",
+      "type": "ungrounded_number",
+      "description": "Injected synthetic ungrounded_number in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0057",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0057",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0058",
+      "step": 2,
+      "tool": "pricing_api",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic invalid_arguments in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0058",
+      "step": 3,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic tool_timeout in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0058",
+      "step": 3,
+      "tool": "database_query",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0061",
+      "step": 2,
+      "tool": "distance_calc",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop (run halted without final_answer)"
+    },
+    {
+      "run_id": "synth-run-0062",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0062",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0063",
+      "step": 1,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic database timeout"
+    },
+    {
+      "run_id": "synth-run-0064",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0065",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0068",
+      "step": 1,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic database timeout"
+    },
+    {
+      "run_id": "synth-run-0072",
+      "step": 1,
+      "tool": "pricing_api",
+      "type": "tool_error",
+      "description": "Injected synthetic upstream 503 tool error"
+    },
+    {
+      "run_id": "synth-run-0073",
+      "step": 2,
+      "tool": "distance_calc",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop (run halted without final_answer)"
+    },
+    {
+      "run_id": "synth-run-0074",
+      "step": 1,
+      "tool": "metrics_fetch",
+      "type": "unit_mismatch",
+      "description": "Injected synthetic unit_mismatch between tool input and output"
+    },
+    {
+      "run_id": "synth-run-0075",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0075",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0076",
+      "step": 2,
+      "tool": "pricing_api",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic invalid_arguments in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0076",
+      "step": 3,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic tool_timeout in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0076",
+      "step": 3,
+      "tool": "database_query",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0077",
+      "step": 1,
+      "tool": "distance_calc",
+      "type": "unit_mismatch",
+      "description": "Injected synthetic unit_mismatch between tool input and output"
+    },
+    {
+      "run_id": "synth-run-0078",
+      "step": 2,
+      "tool": "pricing_api",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic invalid_arguments in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0078",
+      "step": 3,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic tool_timeout in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0078",
+      "step": 3,
+      "tool": "database_query",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0079",
+      "step": 1,
+      "tool": "weather_lookup",
+      "type": "unit_mismatch",
+      "description": "Injected synthetic unit_mismatch between tool input and output"
+    },
+    {
+      "run_id": "synth-run-0080",
+      "step": 3,
+      "tool": "database_query",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop (3 identical calls)"
+    },
+    {
+      "run_id": "synth-run-0083",
+      "step": 1,
+      "tool": "database_query",
+      "type": "tool_timeout",
+      "description": "Injected synthetic database timeout"
+    },
+    {
+      "run_id": "synth-run-0084",
+      "step": 2,
+      "tool": "final_answer",
+      "type": "ungrounded_number",
+      "description": "Injected synthetic ungrounded_number claim (911)"
+    },
+    {
+      "run_id": "synth-run-0087",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0087",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0088",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0088",
+      "step": 4,
+      "tool": "inventory_check",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop in multi-failure run"
+    },
+    {
+      "run_id": "synth-run-0090",
+      "step": 1,
+      "tool": "inventory_check",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic structured invalid_arguments failure"
+    },
+    {
+      "run_id": "synth-run-0091",
+      "step": 1,
+      "tool": "inventory_check",
+      "type": "invalid_arguments",
+      "description": "Injected synthetic structured invalid_arguments failure"
+    },
+    {
+      "run_id": "synth-run-0093",
+      "step": 3,
+      "tool": "database_query",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop (3 identical calls)"
+    },
+    {
+      "run_id": "synth-run-0094",
+      "step": 2,
+      "tool": "final_answer",
+      "type": "ungrounded_number",
+      "description": "Injected synthetic ungrounded_number claim (907)"
+    },
+    {
+      "run_id": "synth-run-0097",
+      "step": 2,
+      "tool": "distance_calc",
+      "type": "premature_stop",
+      "description": "Injected synthetic premature_stop (run halted without final_answer)"
+    },
+    {
+      "run_id": "synth-run-0098",
+      "step": 3,
+      "tool": "database_query",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop (3 identical calls)"
+    },
+    {
+      "run_id": "synth-run-0100",
+      "step": 3,
+      "tool": "database_query",
+      "type": "repeated_call_loop",
+      "description": "Injected synthetic repeated_call_loop (4 identical calls)"
+    }
+  ]
+}

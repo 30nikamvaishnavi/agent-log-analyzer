@@ -1,0 +1,6 @@
+{
+  "name": "agent-log-analyzer",
+  "description": "Streaming JSONL agent execution log analyzer with pluggable rule-based failure detection, reporting, synthetic log generation, and ground-truth accuracy evaluation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
